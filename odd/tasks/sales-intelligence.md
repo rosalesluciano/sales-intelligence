@@ -29,7 +29,7 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 2. Modo: el agente escribe có
 | T6 | Filtros y gráficos (`charts.py`, `filters.py`) | S7, S9 | agente | hecha (18 tests) | 3a9fc4c |
 | T7 | App Streamlit | S4, S7, S10 | agente | hecha (2 tests + verificación en navegador) | e14a776 |
 | T8 | Exportación (`export.py`) | S8 | agente | hecha (5 tests) | ecb0d53 |
-| T9 | Notebook EDA, README en español, capturas | S10 | agente | hecha (notebook ejecutado y README); capturas pendientes | ver commit de documentación |
+| T9 | Notebook EDA, README en español, capturas | S10 | agente | hecha (notebook, README y capturas) | 5d5acd8 + commit de capturas |
 
 ## Log
 

@@ -6,6 +6,12 @@ tenga que abrir Python.
 
 > Proyecto 01 de un portfolio de Ciencia de Datos e IA.
 
+![Resumen: indicadores y evolución mensual](docs/img/resumen.png)
+
+| Gráficos | Rentabilidad por producto |
+|---|---|
+| ![Gráficos](docs/img/graficos.png) | ![Productos](docs/img/productos.png) |
+
 ## Qué responde
 
 | Pregunta | Dónde |
