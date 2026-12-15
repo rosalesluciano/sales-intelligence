@@ -34,6 +34,11 @@ def money(value: float) -> str:
     return "$" + f"{value:,.0f}".replace(",", ".")
 
 
+def percent(value: float) -> str:
+    """Formato argentino: 46,4 %"""
+    return f"{value * 100:.1f} %".replace(".", ",")
+
+
 def to_csv_bytes(df: pd.DataFrame) -> bytes:
     """CSV en UTF-8 con BOM, para que Excel muestre bien los acentos."""
     return df.to_csv(index=False).encode("utf-8-sig")

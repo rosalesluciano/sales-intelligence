@@ -18,6 +18,7 @@ from sales_intelligence.export import (
     CLEANING_LABELS,
     kpi_table,
     money,
+    percent,
     results_report,
     statistical_summary,
     to_csv_bytes,
@@ -46,6 +47,33 @@ def process(raw: bytes):
     loaded = load_csv(io.BytesIO(raw))
     cleaned = clean_sales(loaded.df)
     return loaded.df, detect_column_types(loaded.df), cleaned.df, cleaned.excluded, cleaned.report
+
+
+# Encabezados en español y formatos locales para las tablas de la app.
+COLUMN_LABELS = {
+    "product_name": "Producto",
+    "category": "Categoría",
+    "quantity": "Unidades",
+    "revenue": "Ingresos",
+    "profit": "Ganancia",
+    "margin": "Margen",
+    "orders": "Pedidos",
+    "share": "Participación",
+}
+MONEY_COLUMNS = ["Ingresos", "Ganancia"]
+PERCENT_COLUMNS = ["Margen", "Participación"]
+
+
+def show_table(table: pd.DataFrame) -> None:
+    """Muestra una tabla de análisis con nombres en español, $ con punto de miles y % con coma."""
+    table = table.rename(columns=COLUMN_LABELS)
+    formats = {c: money for c in MONEY_COLUMNS if c in table.columns}
+    formats |= {c: percent for c in PERCENT_COLUMNS if c in table.columns}
+    if "Unidades" in table.columns:
+        formats["Unidades"] = lambda v: f"{v:,.0f}".replace(",", ".")
+    if "Pedidos" in table.columns:
+        formats["Pedidos"] = lambda v: f"{v:,.0f}".replace(",", ".")
+    st.dataframe(table.style.format(formats, na_rep="—"), use_container_width=True, hide_index=True)
 
 
 # --- Carga ------------------------------------------------------------------
@@ -125,15 +153,15 @@ with tab_charts:
 
 with tab_products:
     st.subheader("Rentabilidad por producto")
-    st.dataframe(product_profitability(view), use_container_width=True, hide_index=True)
+    show_table(product_profitability(view))
     st.subheader("Mucho volumen, poco margen")
     flagged = high_volume_low_margin(view)
     if flagged.empty:
         st.write("Ningún producto combina volumen alto (cuartil superior) con margen bajo (cuartil inferior).")
     else:
-        st.dataframe(flagged, use_container_width=True, hide_index=True)
+        show_table(flagged)
     st.subheader("Categorías")
-    st.dataframe(revenue_by_category(view), use_container_width=True, hide_index=True)
+    show_table(revenue_by_category(view))
 
 with tab_quality:
     st.subheader("Archivo recibido")
