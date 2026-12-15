@@ -1,0 +1,10 @@
+{
+  "rows": 5306,
+  "duplicate_rows": 52,
+  "bad_dates": 78,
+  "negative_price": 42,
+  "missing_quantity": 52,
+  "missing_category": 63,
+  "missing_unit_cost": 42,
+  "cancelled_rows": 208
+}
