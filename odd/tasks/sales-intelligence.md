@@ -20,16 +20,16 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 2. Modo: el agente escribe có
 
 | ID | Tarea | Specs | Quién | Estado | Commit |
 |---|---|---|---|---|---|
-| T1 | Estructura del repo, entorno uv (Python 3.12), pytest, `docs/project.md` | S10 | agente | hecha | sin commit (falta identidad git) |
-| T2 | Generador de dataset sintético con errores intencionales | S1, S5 | agente | hecha (6 tests) | sin commit |
-| T3 | Importación y validación del CSV (`loader.py`) | S1, S4, S9 | agente | hecha (11 tests) | sin commit |
-| T4 | Limpieza (`cleaning.py`) | S5, S9 | agente | hecha (14 tests); espera verificación del usuario | sin commit |
-| T5 | Indicadores (`metrics.py`) parte 1: revenue, profit, pedidos, ticket | S2, S3, S9 | agente | hecha (9 tests); espera verificación del usuario | sin commit |
-| T5b | Indicadores parte 2: top productos, rentabilidad, categorías, evolución mensual, distribución | S6 | agente | pendiente | — |
-| T6 | Filtros y gráficos (`charts.py`, `filters.py`) | S7, S9 | agente | pendiente | — |
-| T7 | App Streamlit | S4, S7, S10 | agente | pendiente | — |
-| T8 | Exportación (`export.py`) | S8 | agente | pendiente | — |
-| T9 | Notebook EDA, README en español, capturas | S10 | agente + usuario | pendiente | — |
+| T1 | Estructura del repo, entorno uv (Python 3.12), pytest, `docs/project.md` | S10 | agente | hecha | 5d46f63 |
+| T2 | Generador de dataset sintético con errores intencionales | S1, S5 | agente | hecha (6 tests) | 5d46f63 |
+| T3 | Importación y validación del CSV (`loader.py`) | S1, S4, S9 | agente | hecha (11 tests) | 5d46f63 |
+| T4 | Limpieza (`cleaning.py`) | S5, S9 | agente | hecha (14 tests) | abf1638 |
+| T5 | Indicadores (`metrics.py`) parte 1: revenue, profit, pedidos, ticket | S2, S3, S9 | agente | hecha (9 tests) | abf1638 |
+| T5b | Indicadores parte 2: top productos, rentabilidad, categorías, evolución mensual, distribución | S6 | agente | hecha (9 tests) | 3a9fc4c |
+| T6 | Filtros y gráficos (`charts.py`, `filters.py`) | S7, S9 | agente | hecha (18 tests) | 3a9fc4c |
+| T7 | App Streamlit | S4, S7, S10 | agente | hecha (2 tests + verificación en navegador) | e14a776 |
+| T8 | Exportación (`export.py`) | S8 | agente | hecha (5 tests) | ecb0d53 |
+| T9 | Notebook EDA, README en español, capturas | S10 | agente | hecha (notebook ejecutado y README); capturas pendientes | ver commit de documentación |
 
 ## Log
 
@@ -39,3 +39,4 @@ Fuente: `portfolio_ciencia_datos_ia.md`, sección 2. Modo: el agente escribe có
 - **L4** — Orden: T5 (indicadores básicos) antes que T4 (limpieza) para que el primer ejercicio del usuario sea corto. T4 queda con estas reglas propuestas: duplicados exactos se eliminan; fechas en `DD/MM/AAAA` o `AAAA/MM/DD` se convierten, las imposibles o vacías se excluyen; precios negativos y cantidades vacías se excluyen; categoría vacía pasa a «Sin categoría»; costo vacío se conserva (ganancia desconocida); pedidos cancelados se conservan pero no cuentan en los indicadores. Cada regla informa cuántas filas tocó.
 - **L5** — Usuario: «me gustaria que cambiemos la dinamica, el codigo crealo vos y yo verifico que la solucion esté bien hecha». El agente escribe todo; el usuario verifica en cada punto de control.
 - **L6** — Evidencia T4 sobre `data/raw/ventas.csv`: entran 5306 filas; 52 duplicados eliminados; 37 fechas corregidas y 41 inválidas (= 78 inyectadas); 42 precios, 52 cantidades excluidos; 63 categorías completadas; 42 costos desconocidos; quedan 5119. Solo pedidos completados: ingresos $262.666.500, ganancia $115.221.800, 2839 pedidos, ticket $92.521.
+- **L7** — El subagente escritor no pudo correr (la sesión está en `proyectos IA`, que no es un repo Git); T5b–T9 se hicieron inline. Evidencia: 74 tests en verde; app verificada en el navegador (ingresos $262.666.500, 5 gráficos, sin errores). La conclusión «los baratos venden más» se corrigió: Spearman precio–unidades = -0,12 (débil).

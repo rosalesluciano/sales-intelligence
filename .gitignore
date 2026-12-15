@@ -14,3 +14,4 @@ data/processed/
 reports/*
 !reports/.gitkeep
 .pytest_cache/
+.ipynb_checkpoints/
